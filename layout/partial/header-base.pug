@@ -17,6 +17,10 @@ head
   if keywords.length
     meta(name='keywords', content=keywords.map((k) => String(k).trim()).join(', '))
   title #{ pageTitle }
+  //- og:title 只放文章标题（不带站点名），giscus 的 og:title 映射依赖它
+  meta(property='og:title', content=page.title || config.title)
+  meta(property='og:type', content=is_post() ? 'article' : 'website')
+  meta(property='og:url', content=url.replace(/index\.html$/, ''))
   link(rel='icon', type='image/x-icon', href=url_for('images/favicon.ico'))
   link(rel='stylesheet', href='https://at.alicdn.com/t/font_3242539_utq6ykfq7z.css')
   link#hljs-theme(

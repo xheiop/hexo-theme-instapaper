@@ -7,7 +7,7 @@ if giscus.enable && page.comments !== false
       'repo-id': giscus.repoId,
       category: giscus.category,
       'category-id': giscus.categoryId,
-      mapping: giscus.mapping || 'pathname',
+      mapping: giscus.mapping || 'og:title',
       strict: giscus.strict ? '1' : '0',
       'reactions-enabled': giscus.reactionsEnabled === false ? '0' : '1',
       'emit-metadata': '0',

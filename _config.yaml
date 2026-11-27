@@ -5,7 +5,7 @@ comment:
     repoId:
     category:
     categoryId:
-    mapping: pathname
+    mapping: og:title
     strict: false
     reactionsEnabled: true
     inputPosition: bottom

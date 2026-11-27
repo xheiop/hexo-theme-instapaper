@@ -57,7 +57,7 @@ comment:
     repoId:
     category:
     categoryId:
-    mapping: pathname       // 文章与 discussion 的映射方式
+    mapping: og:title       // 按文章标题匹配 discussion；URL 含中文时不要用 pathname
     strict: false
     reactionsEnabled: true
     inputPosition: bottom
