@@ -1,6 +1,6 @@
 {
   "name": "hexo-theme-instapaper",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "仿 instapaper 的一款极简 Hexo 主题",
   "type": "module",
   "scripts": {
