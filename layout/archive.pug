@@ -1,6 +1,6 @@
 .archive-page
   - let prevYear = -1;let curYear = 0;
-  each post in site.posts.sort('date', -1).data
+  each post in page.posts.data
     -
       prevYear = curYear;
       curYear = time(post.date, 'YYYY');
@@ -10,3 +10,4 @@
       .date #{ time(post.date, 'YYYY-MM-DD') }
       .title
         a(href=url_for(post.path)) #{ post.title||'无标题' }
+  include ./partial/home-pager.pug

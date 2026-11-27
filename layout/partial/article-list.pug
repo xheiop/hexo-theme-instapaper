@@ -6,4 +6,4 @@ ul.article-list
       .article-preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
       .article-time #{ time(_post.date, 'YYYY-MM-DD') }
       if _post.featured_image
-        .img-wrapper(style=`background-image: url(${_post.featured_image})`)
+        .img-wrapper(style=`background-image: url("${url_for(_post.featured_image)}")`)

@@ -1,5 +1,5 @@
-doctype
-html(lang=config.language)
+doctype html
+html(lang=Array.isArray(config.language) ? config.language[0] : config.language)
   include ./partial/header-base.pug
   body
     include ./partial/header.pug

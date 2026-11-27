@@ -1,17 +1,18 @@
 header.page-header
   nav
     ul.router-list
-      li.nav-item 
-        a(href='/') 主页
-      li.nav-item 
-        a(href='/archives/') 归档
-      li.nav-item 
-        a(href='/atom.xml') RSS
-    .mode-switch
+      li.nav-item
+        a(href=url_for('/')) 主页
+      li.nav-item
+        a(href=url_for('archives/')) 归档
+      li.nav-item
+        a(href=url_for('atom.xml')) RSS
+    button.mode-switch(type='button', aria-label='切换深色模式', title='切换深色模式')
       span.iconfont.icon-DarkTheme
   if is_home() || is_archive() || is_tag()
     ul.social-list
       each social in theme.socialList
-        li.social-item
-          a(href=social.url)
-            span(class=['iconfont', `icon-${social.name}`])
+        if social.url
+          li.social-item
+            a(href=social.url, aria-label=social.name)
+              span(class=['iconfont', `icon-${social.name}`])

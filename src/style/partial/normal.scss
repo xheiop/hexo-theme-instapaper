@@ -1,8 +1,9 @@
-@import '_variables';
+@use 'variables' as *;
 * {
   font-family: 'Noto Serif', -apple-system, BlinkMacSystemFont, 'Segoe UI', serif;
 }
-body {
+@mixin light-theme {
+  color-scheme: light;
   --text-color: #{$textColor};
   --text-title-color: #{$textTitleColor};
   --bkg-color: #{$backgroundColor};
@@ -11,19 +12,7 @@ body {
   --text-second-color: #{$textSecondColor};
   --border-color: #{$borderColor};
   --article-text-color: #{$articleTextColor};
-  --textarea-color: #{$textareaBgColor};
-  --comment-primary-color: #{$commentPrimaryColor};
-  --comment-border-color: #{$commentBorderColor};
-  --popup-bg-color: #{$popupBgColor};
   --post-link-color: #{$postLinkColor};
-
-  --comment-btn-bg-color: #{$commentBtnBgColor};
-  --comment-btn-border-color: #{$commentBtnBorderColor};
-  --comment-btn-color: #{$commentBtnColor};
-
-  --comment-primary-btn-bg-color: #{$commentPrimaryBtnBgColor};
-  --comment-primary-btn-border-color: #{$commentPrimaryBtnBorderColor};
-  --comment-primary-btn-color: #{$commentPrimaryBtnColor};
 
   --post-info-color: #{$infoColor};
   --switch-bg-color: #{$switchBgColor};
@@ -33,7 +22,8 @@ body {
   --code-bg-color: #{$codeBgColor};
 }
 
-body.dark-mode {
+@mixin dark-theme {
+  color-scheme: dark;
   --text-color: #{$textColorDark};
   --text-title-color: #{$textTitleDark};
   --bkg-color: #{$backgroundColorDark};
@@ -42,20 +32,7 @@ body.dark-mode {
   --text-second-color: #{$textSecondColorDark};
   --border-color: #{$borderColorDark};
   --article-text-color: #{$textColorDark};
-  --textarea-bg-color: #{$textareaBgDark};
   --post-link-color: #{$postLinkDark};
-
-  --comment-primary-color: #{$commentPrimaryDark};
-  --comment-border-color: #{$commentBorderDark};
-  --popup-bg-color: #{$popupBgDark};
-
-  --comment-btn-bg-color: #{$commentBtnBgDark};
-  --comment-btn-border-color: #{$commentBtnBorderDark};
-  --comment-btn-color: #{$commentBtnDark};
-
-  --comment-primary-btn-bg-color: #{$commentPrimaryBtnBgDark};
-  --comment-primary-btn-border-color: #{$commentPrimaryBtnBorderDark};
-  --comment-primary-btn-color: #{$commentPrimaryBtnDark};
 
   --post-info-color: #{$infoDark};
   --switch-bg-color: #{$switchBgDark};
@@ -70,79 +47,18 @@ body.dark-mode {
     background-color: $codeBgDark;
   }
 }
+
+// 主题类名挂在 <html> 上，由 layout 头部内联脚本在首帧前设置，避免闪烁
+:root {
+  @include light-theme;
+}
+:root.dark-mode {
+  @include dark-theme;
+}
+// 未手动选择（或禁用 JS）时跟随系统
 @media (prefers-color-scheme: dark) {
-  body {
-    --text-color: #{$textColorDark};
-    --text-title-color: #{$textTitleDark};
-    --bkg-color: #{$backgroundColorDark};
-    --link-color: #{$linkColorDark};
-    --link-active-color: #{$linkActiveColorDark};
-    --text-second-color: #{$textSecondColorDark};
-    --border-color: #{$borderColorDark};
-    --article-text-color: #{$textColorDark};
-    --textarea-bg-color: #{$textareaBgDark};
-    --post-link-color: #{$postLinkDark};
-
-    --comment-primary-color: #{$commentPrimaryDark};
-    --comment-border-color: #{$commentBorderDark};
-    --popup-bg-color: #{$popupBgDark};
-
-    --comment-btn-bg-color: #{$commentBtnBgDark};
-    --comment-btn-border-color: #{$commentBtnBorderDark};
-    --comment-btn-color: #{$commentBtnDark};
-
-    --comment-primary-btn-bg-color: #{$commentPrimaryBtnBgDark};
-    --comment-primary-btn-border-color: #{$commentPrimaryBtnBorderDark};
-    --comment-primary-btn-color: #{$commentPrimaryBtnDark};
-
-    --post-info-color: #{$infoDark};
-    --switch-bg-color: #{$switchBgDark};
-
-    --img-bg-color: #{$imgBgDark};
-    --caption-bg-color: #{$captionBgDark};
-    --code-color: #{$codeDark};
-    --code-bg-color: #{$codeBgDark};
-    img,
-    code.hljs {
-      filter: brightness(0.9);
-      background-color: $codeBgDark;
-    }
-  }
-  body.light-mode {
-    --text-color: #{$textColor};
-    --text-title-color: #{$textTitleColor};
-    --bkg-color: #{$backgroundColor};
-    --link-color: #{$linkColor};
-    --link-active-color: #{$linkActiveColor};
-    --text-second-color: #{$textSecondColor};
-    --border-color: #{$borderColor};
-    --article-text-color: #{$articleTextColor};
-    --textarea-bg-color: #{$textareaBgColor};
-    --post-link-color: #{$postLinkColor};
-
-    --comment-primary-color: #{$commentPrimaryColor};
-    --comment-border-color: #{$commentBorderColor};
-    --popup-bg-color: #{$popupBgColor};
-
-    --comment-btn-bg-color: #{$commentBtnBgColor};
-    --comment-btn-border-color: #{$commentBtnBorderColor};
-    --comment-btn-color: #{$commentPrimaryBtnColor};
-
-    --comment-primary-btn-bg-color: #{$commentPrimaryBtnBgColor};
-    --comment-primary-btn-border-color: #{$commentPrimaryBtnBorderColor};
-    --comment-primary-btn-color: #{$commentPrimaryBtnColor};
-
-    --post-info-color: #{$infoColor};
-    --switch-bg-color: #{$switchBgColor};
-
-    --img-bg-color: #{$imgBgColor};
-    --caption-bg-color: #{$captionBgColor};
-    --code-color: #{$codeColor};
-    --code-bg-color: #{$codeBgColor};
-
-    img {
-      filter: null;
-    }
+  :root:not(.light-mode) {
+    @include dark-theme;
   }
 }
 h1,

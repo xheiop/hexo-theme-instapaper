@@ -1,13 +1,17 @@
 comment:
-  gitalk:
-    enable: true
-    owner: 
-    admin: 
-    repo: 
-    ClientID: 
-    ClientSecret: 
-    labels: 'gitalk'
-    distractionFreeMode: true
+  giscus:
+    enable: false
+    repo: # owner/repo
+    repoId:
+    category:
+    categoryId:
+    mapping: pathname
+    strict: false
+    reactionsEnabled: true
+    inputPosition: bottom
+    lang: zh-CN
+    lightTheme: light
+    darkTheme: dark_dimmed
 socialList:
   - name: telegram
     url: 
@@ -16,8 +20,8 @@ socialList:
   - name: mail
     url: 
 highlight:
-  light: https://cdn.staticfile.org/highlight.js/11.5.0/styles/default.min.css
-  dark: https://cdn.staticfile.org/highlight.js/11.5.0/styles/tokyo-night-dark.min.css
+  light: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/default.min.css
+  dark: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/tokyo-night-dark.min.css
 copyright:
   enable: true
   license: '本文采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可'

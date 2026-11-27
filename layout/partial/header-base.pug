@@ -1,21 +1,46 @@
+-
+  const toList = (v) => {
+    if (!v) return [];
+    if (typeof v === 'string') return v.split(',');
+    if (Array.isArray(v)) return v;
+    return typeof v.toArray === 'function' ? v.toArray() : [];
+  };
+  const keywords = toList(page.keywords).length ? toList(page.keywords) : toList(config.keywords);
+  const pageTitle = page.title ? `${page.title} | ${config.title}` : config.title;
 head
   meta(charset='UTF-8')
-  meta(http-equiv='X-UA-Compatible')
-  meta(
-    name='viewport',
-    content='width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1,user-scalable=no'
-  )
+  meta(name='viewport', content='width=device-width, initial-scale=1')
   meta(name='renderer', content='webkit')
-  meta(name='color-scheme', content='dark light')
+  meta(name='color-scheme', content='light dark')
   meta(name='author', content=config.author)
-  meta(name='description', content=config.description)
-  meta(
-    name='keywords',
-    content=page.keywords ? page.keywords.join(', ') : config.keywords ? config.keywords : ''
+  meta(name='description', content=page.description || config.description)
+  if keywords.length
+    meta(name='keywords', content=keywords.map((k) => String(k).trim()).join(', '))
+  title #{ pageTitle }
+  link(rel='icon', type='image/x-icon', href=url_for('images/favicon.ico'))
+  link(rel='stylesheet', href='https://at.alicdn.com/t/font_3242539_utq6ykfq7z.css')
+  link#hljs-theme(
+    rel='stylesheet',
+    href=theme.highlight.light,
+    data-light=theme.highlight.light,
+    data-dark=theme.highlight.dark
   )
-  title #{ page.title || config.title }
-  link(rel='icon', type='image/x-icon', href='/images/favicon.ico')
-  link(rel='stylesheet', href='//at.alicdn.com/t/font_3242539_utq6ykfq7z.css')
-  link(rel='stylesheet', light-src=theme.highlight.light, dark-src=theme.highlight.dark)
-  link(rel='stylesheet', href='https://fonts.googleapis.com/css?family=Noto+Serif', as='font')
-  link(href='/style/index.css', rel='stylesheet')
+  //- 在首帧渲染前确定主题，避免深色模式闪烁
+  script.
+    (function () {
+      var theme;
+      try {
+        theme = localStorage.getItem('theme');
+      } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.classList.add(theme + '-mode');
+      var link = document.getElementById('hljs-theme');
+      var href = link && link.getAttribute('data-' + theme);
+      if (href) link.setAttribute('href', href);
+    })();
+  link(rel='preconnect', href='https://fonts.googleapis.com')
+  link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+  link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap')
+  link(rel='stylesheet', href=url_for('style/index.css'))

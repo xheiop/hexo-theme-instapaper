@@ -1,27 +1,11 @@
-const options = {
-  rootMargin: '0px',
-  threshold: 0,
-};
-const observer = new IntersectionObserver((changes) => {
-  changes.forEach(async change => {
-    const img = change.target as HTMLImageElement;
-    const imgUrl = img.getAttribute('data-original');
-    if (imgUrl && change.isIntersecting) {
-      await loadImage(imgUrl, img);
-      img.classList.toggle('img-loading');
-      observer.unobserve(img);
-    }
-  });
-}, options);
+// 图片懒加载交给浏览器原生 loading="lazy"（见 layout/post.pug），
+// 这里只负责在图片加载完成前显示占位背景。
+const images = document.querySelectorAll<HTMLImageElement>('.post-page .content img');
 
-async function loadImage (url:string, elem:HTMLImageElement) {
-  return new Promise((resolve, reject) => {
-    elem.onload = () => resolve(elem);
-    elem.onerror = reject;
-    elem.src = url;
-  });
-}
-const imgList = document.querySelectorAll('.img-loading');
-Array.from(imgList).forEach((item) => {
-  observer.observe(item);
+images.forEach((img) => {
+  if (img.complete) return;
+  img.classList.add('img-loading');
+  const done = () => img.classList.remove('img-loading');
+  img.addEventListener('load', done, { once: true });
+  img.addEventListener('error', done, { once: true });
 });

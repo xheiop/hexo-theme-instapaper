@@ -1,4 +1,4 @@
-@import './partial/_variables';
+@use 'partial/variables' as *;
 .main-container {
   position: relative;
 }

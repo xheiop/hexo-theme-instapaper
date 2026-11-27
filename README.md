@@ -8,13 +8,32 @@
 
 ## Feature
 
-- 支持切换 DarkMode
-- 内置实现图片懒加载
+- 支持切换 DarkMode（默认跟随系统，手动切换后记住选择）
+- 图片原生懒加载（`loading="lazy"`）
 - 适配移动端
 
 ## TODO
 
 - 支持多语言
+
+## 评论
+
+评论使用 [giscus](https://giscus.app/zh-CN)（基于 GitHub Discussions）。使用前需要：仓库公开、开启 Discussions、安装 [giscus app](https://github.com/apps/giscus)，然后在 giscus 官网填仓库名拿到 `repoId`、`categoryId`。
+
+单篇文章关闭评论：在 front-matter 写 `comments: false`。
+
+> 从旧版 gitalk 迁移：gitalk 的评论存在 Issues 里，giscus 读的是 Discussions，旧评论不会自动显示。需要的话可以在 GitHub 上把 issue 转成 discussion，并按 giscus 的 `mapping` 规则调整标题。
+
+## 环境要求
+
+- Hexo 7 及以上（在 Hexo 8 上测试通过）
+- 模板使用 Pug，需要在博客目录安装渲染器：
+
+```
+npm install hexo-renderer-pug
+```
+
+- 导航里的 RSS 链接指向 `/atom.xml`，需要 [hexo-generator-feed](https://github.com/hexojs/hexo-generator-feed)
 
 ## 安装主题
 
@@ -28,19 +47,23 @@ git clone https://github.com/techmovie/hexo-theme-instapaper.git themes/instapap
 
 ## 主题配置
 
-将本主题目录下的的`_config.yaml`按以下提示进行配置
+推荐在博客根目录新建 `_config.instapaper.yml` 写主题配置（Hexo 5+ 支持），这样更新主题时不会和主题目录里的 `_config.yaml` 冲突。配置项如下：
 
 ```
 comment:
-  gitalk:
-    enable: true  // 是否开启gitalk评论
-    owner: github username
-    admin: github username
-    repo: 博客仓库名称
-    ClientID:
-    ClientSecret:
-    labels: 'gitalk'
-    distractionFreeMode: true
+  giscus:
+    enable: true            // 是否开启 giscus 评论
+    repo: owner/repo        // 以下四项在 https://giscus.app/zh-CN 生成
+    repoId:
+    category:
+    categoryId:
+    mapping: pathname       // 文章与 discussion 的映射方式
+    strict: false
+    reactionsEnabled: true
+    inputPosition: bottom
+    lang: zh-CN
+    lightTheme: light       // 浅色/深色模式下使用的 giscus 主题，切换时自动同步
+    darkTheme: dark_dimmed
 socialList:
   - name: telegram
     url: https://t.me/YOURNAME
@@ -49,20 +72,37 @@ socialList:
   - name: mail
     url: mailto:YOURNAME@xx.com
 highlight: // highlight 主题文件地址 可以按自己的喜好自定义
-  light: https://cdn.staticfile.org/highlight.js/11.5.0/styles/github.min.css
-  dark: https://cdn.staticfile.org/highlight.js/11.5.0/styles/github-dark.min.css
+  light: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css
+  dark: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css
 copyright: // 版权声明
   enable: true
   license: '本文采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可'
 
 ```
 
-本主题支持 highlightjs ，由于引用了 highlightjs 的主题，所以在博客根目录的 `_config.yaml` 中要按如下配置
+本主题支持 highlightjs ，由于引用了 highlightjs 的主题，所以在博客根目录的 `_config.yml` 中要按如下配置（Hexo 7+）
 
 ```
+syntax_highlighter: highlight.js
 highlight:
-  enable: true
   line_number: false
   wrap: false
   hljs: true
+```
+
+归档页会按 `archive_generator.per_page` 分页。想在一页里显示全部文章，在博客根目录的 `_config.yml` 中设置：
+
+```
+archive_generator:
+  per_page: 0
+```
+
+## 开发
+
+```
+yarn install
+yarn dev     # 需要先在博客目录跑 hexo server（localhost:4000），browser-sync 会代理并热更新
+yarn build   # 构建 src/ 到 source/
+yarn lint
+yarn typecheck
 ```

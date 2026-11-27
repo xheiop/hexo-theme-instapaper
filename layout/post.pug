@@ -3,31 +3,32 @@ section.post-page
     h1 #{ page.title }
     .post-info
       span #{ time(page.date, 'YYYY-MM-DD HH:mm:ss') }
-      if page.tags
+      if page.tags && page.tags.length
         span.tags
           each tag in page.tags.data
             a(href=url_for(tag.path)) ##{ tag.name }
   if page.featured_image
     .feature-img
-      img(src=page.featured_image, alt='feature-img')
+      img(src=url_for(page.featured_image), alt=page.title || 'feature-img')
   -
-    const filterImgContent = page.content.replace(/<img(\s*)src="(.*?)"(.*?)>/ig,function(article,p1,p2){
-      return article.replace(p2, `data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQImWNgYGBgAAAABQABh6FO1AAAAABJRU5ErkJggg==" 
-      class="img-loading" data-original="${p2}"`);
-    })
-  article 
+    // 原生懒加载：给正文里还没有 loading 属性的图片加上 loading="lazy"
+    const lazyContent = page.content.replace(
+      /<img\b(?![^>]*\sloading=)/gi,
+      '<img loading="lazy" decoding="async"'
+    );
+  article
     if page.photos && page.photos.length
       .post-gallery
         each photo in page.photos
-          img(src=url_for(photo))
-    .content !{ filterImgContent }
+          img(src=url_for(photo), loading='lazy', decoding='async', alt='')
+    .content !{ lazyContent }
   if theme.copyright.enable
     include ./partial/copyright.pug
   .post-pager
     .prev
       if page.prev
         a(href=url_for(page.prev.path), title=page.prev.title) 上一篇 #{ page.prev.title }
-    .next 
+    .next
       if page.next
         a(href=url_for(page.next.path), title=page.next.title) 下一篇 #{ page.next.title }
   include ./partial/comment.pug

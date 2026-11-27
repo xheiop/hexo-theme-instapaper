@@ -1,16 +1,41 @@
-if theme.comment.gitalk.enable
-  link(rel='stylesheet', href='https://cdn.staticfile.org/gitalk/1.7.2/gitalk.min.css')
-  script(src='https://cdn.staticfile.org/gitalk/1.7.2/gitalk.min.js')
-  #gitalk-container
+- const giscus = (theme.comment && theme.comment.giscus) || {};
+if giscus.enable && page.comments !== false
+  -
+    // giscus 配置项见 https://giscus.app/zh-CN
+    const giscusAttrs = {
+      repo: giscus.repo,
+      'repo-id': giscus.repoId,
+      category: giscus.category,
+      'category-id': giscus.categoryId,
+      mapping: giscus.mapping || 'pathname',
+      strict: giscus.strict ? '1' : '0',
+      'reactions-enabled': giscus.reactionsEnabled === false ? '0' : '1',
+      'emit-metadata': '0',
+      'input-position': giscus.inputPosition || 'bottom',
+      lang: giscus.lang || 'zh-CN',
+      loading: 'lazy',
+    };
+  //- 主题在运行时按当前深浅色决定，切换时由 dark.js 通知 iframe
+  #giscus-container.giscus(
+    data-light=giscus.lightTheme || 'light',
+    data-dark=giscus.darkTheme || 'dark_dimmed',
+    data-attrs=JSON.stringify(giscusAttrs)
+  )
   script.
-    new Gitalk({
-      clientID: '#{theme.comment.gitalk.ClientID}',
-      clientSecret: '#{theme.comment.gitalk.ClientSecret}',
-      repo: '#{theme.comment.gitalk.repo}',
-      owner: '#{theme.comment.gitalk.owner}',
-      admin: '#{theme.comment.gitalk.admin}',
-      id: location.pathname.substr(0, 48),
-      distractionFreeMode: true,
-      labels: ['Gitalk'],
-      title: '#{page.title}',
-    }).render('gitalk-container');
+    (function () {
+      var container = document.getElementById('giscus-container');
+      var attrs = JSON.parse(container.getAttribute('data-attrs'));
+      var isDark = document.documentElement.classList.contains('dark-mode');
+      var script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      Object.keys(attrs).forEach(function (key) {
+        script.setAttribute('data-' + key, attrs[key]);
+      });
+      script.setAttribute(
+        'data-theme',
+        container.getAttribute(isDark ? 'data-dark' : 'data-light'),
+      );
+      container.appendChild(script);
+    })();
