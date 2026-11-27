@@ -1,8 +1,12 @@
+$fontSerif:
+  'Noto Serif', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+$fontMono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
 $textSize: 16px;
 $titleSize: 21px;
 
 $textColor: #404040;
-$textSecondColor: #7a7a7a;
+$textSecondColor: #737373;
 $textTitleColor: #111;
 $linkColor: #111;
 $linkActiveColor: #0074bf;
@@ -14,20 +18,22 @@ $infoColor: #060606;
 $switchBgColor: #395b64;
 $imgBgColor: #eeedeb;
 $captionBgColor: #f6f8fa;
-$codeColor: #eb5757;
+$codeColor: #b5362f;
 $codeBgColor: rgba(135, 131, 120, 0.15);
+$markBgColor: #fff1a8;
 
-$textColorDark: #a0a0a0;
-$textSecondColorDark: #92918e;
+$textColorDark: #b8b8b8;
+$textSecondColorDark: #a9a8a5;
 $textTitleDark: #d2d2d2;
-$linkActiveColorDark: #0074bf;
+$linkActiveColorDark: #5aaee8;
 $linkColorDark: #d2d2d2;
 $backgroundColorDark: #3c3c3c;
 $borderColorDark: #4b4b4b;
-$postLinkDark: #a0a0a0;
+$postLinkDark: #d2d2d2;
 $infoDark: #c8c8c8;
 $switchBgDark: #333333;
 $imgBgDark: #616364;
 $captionBgDark: #1a1b26;
 $codeDark: #b8a4a4;
 $codeBgDark: #303536;
+$markBgDark: rgba(255, 214, 79, 0.28);

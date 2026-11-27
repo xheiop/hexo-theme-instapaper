@@ -90,7 +90,7 @@
       &.next {
         text-align: right;
       }
-      &.pre {
+      &.prev {
         text-align: left;
       }
     }
@@ -149,6 +149,9 @@
     border-collapse: collapse;
     th,
     td {
+      // 超长不可断的内容（URL、长单词）允许折行；最小宽度避免短列被挤成一列一个字
+      overflow-wrap: anywhere;
+      min-width: 3em;
       border: 1px solid #ddd;
       border-color: var(--border-color);
     }
@@ -157,9 +160,12 @@
       vertical-align: middle;
       padding: 6px;
     }
-    td {
+    th {
       text-align: center;
-      vertical-align: center;
+    }
+    td {
+      text-align: left;
+      vertical-align: middle;
       padding: 6px;
     }
   }
@@ -196,7 +202,9 @@
     }
   }
   mark {
-    background: none;
+    background-color: var(--mark-bg-color);
+    color: inherit;
+    padding: 0 2px;
   }
   strong,
   cite {
@@ -209,9 +217,34 @@
     background-color: var(--code-bg-color);
     padding: 3px;
     line-height: 28px;
+    font-size: 0.9em;
   }
-  ::-webkit-scrollbar {
-    display: none;
+  // 只给行内代码上色，代码块交给 highlight.js 主题
+  :not(pre) > code {
+    color: var(--code-color);
+    border-radius: 3px;
+  }
+  // 正文链接加下划线，避免和正文颜色混在一起
+  .content a:not(.headerlink) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--text-second-color);
+    &:hover,
+    &:active {
+      text-decoration-color: currentColor;
+    }
+  }
+  // 代码块、宽表格横向溢出时可滚动，并保留可见的滚动条
+  pre {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .content > table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
   iframe {
     width: 100%;
