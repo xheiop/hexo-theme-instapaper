@@ -20,6 +20,8 @@ socialList:
   - name: mail
     url:
 darkMode: auto # 默认深浅色：auto 跟随系统，light / dark 固定；访客手动切换后以访客的选择为准
+thumbnail: # 列表页头图的缩略图地址，{url} 换成原图地址，{width} 换成需要的宽度（320 / 480 / 640）；留空直接用原图
+  url: # 例如 Cloudflare Worker 缩图：'{url}?w={width}'，阿里云 OSS：'{url}?x-oss-process=image/resize,w_{width}/format,webp'
 image_size:
   enable: false # 生成时读取图片宽高写进 <img>，避免加载时页面跳动；远程图片的结果缓存在博客根目录的 image-sizes.json
 toc:

@@ -43,9 +43,16 @@
     right: 0;
     width: 150px;
     height: 80px;
-    background-size: cover, auto;
-    background-position: 50%;
     opacity: 0.75;
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // 和原来的背景图一样：铺满、居中裁切
+      // 深色模式会给正文图片调暗、加底色；头图原来是背景图不受影响，保持原样
+      filter: none;
+      background-color: transparent;
+    }
   }
 }
 .home-pager {

@@ -36,6 +36,7 @@
 - 不加载任何第三方字体和图标：Noto Serif 自托管，图标为内联 SVG
 - 首屏只有一个阻塞渲染的样式表，脚本全部 `defer`，静态资源带内容 hash
 - 图片原生懒加载，并按真实宽高（`image_size`）或 3:2 占位，加载时页面不跳动
+- 列表页头图可以按屏幕密度加载缩略图（`thumbnail`），不用为 150px 的小图下载整张原图
 - 头图 `fetchpriority="high"`，代码高亮在生成时完成（Shiki），不需要额外的 JS 和样式
 
 ## TODO
@@ -98,6 +99,8 @@ socialList:
   - name: mail
     url: mailto:YOURNAME@xx.com
 darkMode: auto // 默认深浅色：auto 跟随系统，light / dark 固定；访客手动切换后以访客的选择为准
+thumbnail: // 列表页头图的缩略图地址，见下方「列表页缩略图」
+  url:
 image_size: // 生成时读取图片宽高写进 <img>，见下方「图片尺寸」
   enable: false
 toc: // 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
@@ -161,6 +164,19 @@ image_size:
 - 相对路径和浏览器一样相对于页面地址解析，`marked.postAsset`、`{% asset_img %}`、HTML 里直接写文件名这几种写法都支持
 - 文章渲染结果会被 Hexo 缓存，第一次打开后需要 `hexo clean` 再生成
 - 已经写了 `width` 的图片保持不变
+
+## 列表页缩略图
+
+列表页的头图只显示在 150×80 的框里（手机上 80×80），直接用原图会为每张小图下载几百 KB。如果图床支持按宽度缩图，填上缩略图地址模板，主题会生成 `srcset`，浏览器按屏幕密度选 320 / 480 / 640 宽的版本：
+
+```
+thumbnail:
+  url: '{url}?w={width}'
+```
+
+- `{url}` 换成原图地址（和 `url_for(featured_image)` 一样），`{width}` 换成宽度
+- 阿里云 OSS 可以写 `'{url}?x-oss-process=image/resize,w_{width}/format,webp'`，Cloudflare Worker 可以用 `cf.image` 按查询参数缩图
+- 留空时用原图，和以前一样
 
 ## 开发
 
