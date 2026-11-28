@@ -39,7 +39,13 @@ head
         theme = localStorage.getItem('theme');
       } catch (e) {}
       if (theme !== 'light' && theme !== 'dark') {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var mode = document.documentElement.getAttribute('data-dark-mode');
+        theme =
+          mode === 'light' || mode === 'dark'
+            ? mode
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
       }
       document.documentElement.classList.add(theme + '-mode');
       var link = document.getElementById('hljs-theme');

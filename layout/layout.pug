@@ -1,5 +1,11 @@
+-
+  // 访客没有手动切换过时的默认模式：auto 跟随系统，light / dark 固定
+  const darkMode = ['auto', 'light', 'dark'].includes(theme.darkMode) ? theme.darkMode : 'auto';
 doctype html
-html(lang=Array.isArray(config.language) ? config.language[0] : config.language)
+html(
+  lang=Array.isArray(config.language) ? config.language[0] : config.language,
+  data-dark-mode=darkMode
+)
   include ./partial/header-base.pug
   body
     include ./partial/header.pug

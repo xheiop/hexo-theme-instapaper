@@ -8,7 +8,7 @@
 
 ## Feature
 
-- 支持切换 DarkMode（默认跟随系统，手动切换后记住选择）
+- 支持切换 DarkMode（默认跟随系统，可用 `darkMode` 固定为浅色或深色；访客手动切换后记住选择）
 - 图片原生懒加载（`loading="lazy"`），点击图片可放大查看
 - 文章大纲：宽屏固定在正文右侧并高亮当前章节，窄屏折叠在正文上方
 - 代码高亮可选 Shiki 或 highlight.js，代码块带语言标签和复制按钮
@@ -73,6 +73,7 @@ socialList:
     url: https://github.com/YOURNAME
   - name: mail
     url: mailto:YOURNAME@xx.com
+darkMode: auto // 默认深浅色：auto 跟随系统，light / dark 固定；访客手动切换后以访客的选择为准
 toc: // 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
   enable: true
   min_depth: 2

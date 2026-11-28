@@ -44,7 +44,8 @@ modeSwitcher?.addEventListener('click', (e) => {
   } catch {}
 });
 
-// 用户没有手动选择过时，跟随系统切换
+// darkMode 为 auto 且用户没有手动选择过时，跟随系统切换
 prefersDarkScheme.addEventListener('change', (e) => {
-  if (!readStoredTheme()) applyTheme(e.matches ? 'dark' : 'light');
+  if (root.dataset.darkMode !== 'auto' || readStoredTheme()) return;
+  applyTheme(e.matches ? 'dark' : 'light');
 });
