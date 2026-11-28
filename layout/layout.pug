@@ -8,6 +8,10 @@ html(
 )
   include ./partial/header-base.pug
   body
+    //- 防止无样式内容闪烁（FOUC）：脚本都是 defer，没有它的话 Firefox / Safari 会在 HTML
+    //- 解析完、样式表还没到时就开始绘制。同步内联脚本按规范要等样式表加载完才执行，
+    //- 解析器停在这里，正文就不会先以无样式的样子出现。内容不能为空，空脚本会被直接跳过
+    script 0
     include ./partial/header.pug
     main
       section.main-content !{ body }
