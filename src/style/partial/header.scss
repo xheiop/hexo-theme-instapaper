@@ -52,7 +52,8 @@
     }
     .icon {
       font-size: 24px;
-      transition: all 0.35s ease-in-out;
+      // 只过渡颜色：transition: all 会把首帧的尺寸变化也做成动画
+      transition: color 0.35s ease-in-out;
     }
     .icon-github,
     .icon-mail {

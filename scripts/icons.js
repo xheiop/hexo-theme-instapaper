@@ -19,5 +19,7 @@ const ICONS = {
 hexo.extend.helper.register('icon', function (name) {
   const d = ICONS[name];
   if (!d) return '';
-  return `<svg class="icon icon-${name}" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+  // width/height 属性兜底：样式表还没生效时（首帧、加载失败）SVG 默认会撑满容器宽度，
+  // 写成 1em 后最多和文字一样大；正常情况下由 .icon 的 CSS 决定尺寸
+  return `<svg class="icon icon-${name}" width="1em" height="1em" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 });
