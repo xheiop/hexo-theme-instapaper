@@ -120,6 +120,11 @@ h6 {
   max-width: 720px;
   margin: 0 auto;
 }
+// 始终为滚动条预留位置：长页面（有滚动条）和短页面（没有滚动条）之间切换时，内容不会左右移动。
+// macOS 默认的悬浮滚动条不占宽度，不受影响
+html {
+  scrollbar-gutter: stable;
+}
 body {
   background-color: var(--bkg-color);
   color: var(--text-color);
