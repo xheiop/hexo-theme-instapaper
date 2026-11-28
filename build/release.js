@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import bump from '@jsdevtools/version-bump-prompt';
+import { versionBump } from 'bumpp';
 import { execaSync } from 'execa';
 import ora from 'ora';
 
@@ -23,8 +23,9 @@ if (currentBranch !== CURRENT_BRANCH) {
   process.exit(1);
 }
 checkGitTreeClean();
-bump({
+versionBump({
   tag: false,
+  push: false,
   commit: 'chore: update pkg version %s',
 }).then(data => {
   const { newVersion } = data;
