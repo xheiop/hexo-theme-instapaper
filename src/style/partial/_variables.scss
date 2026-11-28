@@ -21,7 +21,9 @@ $captionBgColor: #f6f8fa;
 $codeColor: #b5362f;
 $codeBgColor: rgba(135, 131, 120, 0.15);
 $markBgColor: #fff1a8;
-$codeBlockBg: #f6f8fa;
+// 白底：Shiki 注释色和语言标签在 #f6f8fa 上对比度不到 4.5
+$codeBlockBg: #fff;
+$codeBlockBorder: #e5e7eb;
 $codeLineMarkBg: rgba(255, 213, 79, 0.25);
 
 $textColorDark: #b8b8b8;

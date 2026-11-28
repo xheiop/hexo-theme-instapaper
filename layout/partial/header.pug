@@ -8,11 +8,16 @@ header.page-header
       li.nav-item
         a(href=url_for('atom.xml')) RSS
     button.mode-switch(type='button', aria-label='切换深色模式', title='切换深色模式')
-      span.iconfont.icon-DarkTheme
+      != icon('DarkTheme')
   if is_home() || is_archive() || is_tag()
     ul.social-list
       each social in theme.socialList
         if social.url
           li.social-item
-            a(href=social.url, aria-label=social.name)
-              span(class=['iconfont', `icon-${social.name}`])
+            a(href=social.url, aria-label=social.name, title=social.name)
+              //- 没有对应图标时显示名称文字
+              - const svg = icon(social.name);
+              if svg
+                != svg
+              else
+                span.social-text= social.name

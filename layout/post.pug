@@ -9,7 +9,15 @@ section.post-page
             a(href=url_for(tag.path)) ##{ tag.name }
   if page.featured_image
     .feature-img
-      img(src=url_for(page.featured_image), alt=page.title || 'feature-img')
+      //- 头图通常就是 LCP 元素，提高下载优先级；开启 image_size 时带上真实宽高
+      - const featureSize = image_size(page.featured_image);
+      img(
+        src=url_for(page.featured_image),
+        alt=page.title || 'feature-img',
+        fetchpriority='high',
+        width=featureSize && featureSize.width,
+        height=featureSize && featureSize.height
+      )
   -
     const tocConfig = theme.toc || {};
     const tocHtml =

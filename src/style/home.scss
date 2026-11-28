@@ -55,10 +55,18 @@
   justify-content: center;
   font-size: 16px;
 
-  .page-number {
-    margin: 0 8px;
-    &.current {
-      color: var(--link-active-color);
-    }
+  // 点击区域至少 32×32，手机上不容易点错
+  .page-number,
+  .extend {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    margin: 0 2px;
+  }
+  .page-number.current {
+    color: var(--link-active-color);
   }
 }

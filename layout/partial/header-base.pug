@@ -22,7 +22,6 @@ head
   meta(property='og:type', content=is_post() ? 'article' : 'website')
   meta(property='og:url', content=url.replace(/index\.html$/, ''))
   link(rel='icon', type='image/x-icon', href=url_for('images/favicon.ico'))
-  link(rel='stylesheet', href='https://at.alicdn.com/t/font_3242539_utq6ykfq7z.css')
   //- 只有使用 highlight.js 时才需要加载它的配色；Shiki 的配色已内联在代码块里
   if (config.syntax_highlighter || 'highlight.js') === 'highlight.js'
     link#hljs-theme(
@@ -52,7 +51,37 @@ head
       var href = link && link.getAttribute('data-' + theme);
       if (href) link.setAttribute('href', href);
     })();
-  link(rel='preconnect', href='https://fonts.googleapis.com')
-  link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
-  link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Noto+Serif&display=swap')
-  link(rel='stylesheet', href=url_for('style/index.css'))
+  link(rel='stylesheet', href=versioned_url('style/index.css'))
+  //- Noto Serif 只覆盖拉丁字符（中文走系统衬线字体），自托管在主题 source/fonts/ 下，
+  //- 不再依赖 Google Fonts。unicode-range 保证只有页面用到对应字符时才下载
+  -
+    const fontFaces = [
+      {
+        file: 'fonts/noto-serif-latin-ext.woff2',
+        range:
+          'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF',
+      },
+      {
+        file: 'fonts/noto-serif-latin.woff2',
+        range:
+          'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+      },
+    ];
+    const fontCss = fontFaces
+      .map(
+        (f) =>
+          `@font-face{font-family:'Noto Serif';font-style:normal;font-weight:400;font-display:swap;src:url(${url_for(f.file)}) format('woff2');unicode-range:${f.range}}`
+      )
+      .join('');
+  link(
+    rel='preload',
+    href=url_for('fonts/noto-serif-latin.woff2'),
+    as='font',
+    type='font/woff2',
+    crossorigin
+  )
+  style!= fontCss
+  //- defer：下载不阻塞解析，DOM 就绪后按顺序执行；首帧深浅色由上面的内联脚本处理
+  script(src=versioned_url('scripts/dark.js'), defer)
+  if is_post()
+    script(src=versioned_url('scripts/post.js'), defer)

@@ -1,13 +1,18 @@
 const content = document.querySelector<HTMLElement>('.post-page .content');
 
 // ---------- 图片：加载占位 ----------
-// 懒加载交给浏览器原生 loading="lazy"（见 layout/post.pug），这里只负责加载完成前的占位背景
-const images = content ? Array.from(content.querySelectorAll<HTMLImageElement>('img')) : [];
+// 懒加载交给浏览器原生 loading="lazy"（见 layout/post.pug）。
+// 占位样式默认生效（content-image.scss），加载完成或失败后加上 .img-loaded 恢复图片本身的尺寸
+const images = Array.from(
+  document.querySelectorAll<HTMLImageElement>('.post-page .feature-img img, .post-page .content img'),
+);
 
 images.forEach((img) => {
-  if (img.complete) return;
-  img.classList.add('img-loading');
-  const done = () => img.classList.remove('img-loading');
+  const done = () => img.classList.add('img-loaded');
+  if (img.complete) {
+    done();
+    return;
+  }
   img.addEventListener('load', done, { once: true });
   img.addEventListener('error', done, { once: true });
 });

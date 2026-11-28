@@ -34,6 +34,7 @@ pre {
   --code-bg-color: #{$codeBgColor};
   --mark-bg-color: #{$markBgColor};
   --code-block-bg: #{$codeBlockBg};
+  --code-block-border: #{$codeBlockBorder};
   --code-line-mark-bg: #{$codeLineMarkBg};
 }
 
@@ -57,6 +58,7 @@ pre {
   --code-bg-color: #{$codeBgDark};
   --mark-bg-color: #{$markBgDark};
   --code-block-bg: #{$codeBlockBgDark};
+  --code-block-border: transparent;
   --code-line-mark-bg: #{$codeLineMarkBgDark};
 
   img {
@@ -132,4 +134,13 @@ a {
 p {
   margin: 27px 0;
   line-height: 30px;
+}
+
+// 内联 SVG 图标（scripts/icons.js），尺寸跟随 font-size，颜色跟随文字
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  fill: currentColor;
 }

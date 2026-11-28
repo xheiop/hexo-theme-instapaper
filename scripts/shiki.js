@@ -12,7 +12,8 @@
 
 const { createRequire } = require('node:module');
 
-const DEFAULT_THEMES = { light: 'github-light', dark: 'github-dark-dimmed' };
+// github-light 的关键字、字符串颜色在浅灰背景上对比度不到 4.5，默认用 GitHub 新版配色
+const DEFAULT_THEMES = { light: 'github-light-default', dark: 'github-dark-dimmed' };
 const PLAIN_LANGS = new Set(['', 'text', 'plain', 'plaintext', 'txt']);
 // highlight.js 认识、Shiki 没有内置的别名
 const EXTRA_ALIASES = { golang: 'go' };

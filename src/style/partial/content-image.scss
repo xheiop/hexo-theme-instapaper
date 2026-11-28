@@ -12,13 +12,26 @@
   .feature-img {
     margin-bottom: 32px;
   }
+  // 头图在首屏，同样需要占位：否则首帧绘制后头图才加载完，会把正文整体往下推（CLS）
+  .feature-img img:not(.img-loaded) {
+    background-color: var(--img-bg-color);
+  }
+  .feature-img img:not(.img-loaded):not([width]) {
+    width: 100%;
+    aspect-ratio: auto 3 / 2;
+  }
   .content img {
     cursor: zoom-in;
-    // 加载完成前的占位（由 post.js 添加/移除）
-    &.img-loading {
-      width: 100%;
-      aspect-ratio: 3 / 2;
+    // 加载完成前的占位：从第一次排版起就有高度，原生懒加载才能按真实位置判断，
+    // 不会把一屏外的图片也当成"在视口附近"提前下载。加载完成后 post.js 加上 .img-loaded。
+    // 有 width/height（image_size 写入）时浏览器按真实比例占位；没有时用 3:2 兜底。
+    // aspect-ratio 带 auto：图片加载后按真实比例显示，即使脚本没执行也不会变形
+    &:not(.img-loaded) {
       background-color: var(--img-bg-color);
+    }
+    &:not(.img-loaded):not([width]) {
+      width: 100%;
+      aspect-ratio: auto 3 / 2;
     }
   }
   .content a img {

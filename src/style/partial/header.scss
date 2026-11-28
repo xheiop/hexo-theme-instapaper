@@ -30,9 +30,8 @@
     background: none;
     color: inherit;
     cursor: pointer;
-    .iconfont {
+    .icon {
       font-size: 22px;
-      cursor: pointer;
     }
   }
   .social-list {
@@ -46,15 +45,21 @@
       margin: 0 10px;
       cursor: pointer;
     }
-    span {
+    a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .icon {
       font-size: 24px;
       transition: all 0.35s ease-in-out;
     }
-    .icon-github {
-      font-size: 26px;
-    }
+    .icon-github,
     .icon-mail {
       font-size: 26px;
+    }
+    .social-text {
+      font-size: 14px;
     }
   }
 }

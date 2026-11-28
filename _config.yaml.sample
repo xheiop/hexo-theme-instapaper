@@ -20,12 +20,14 @@ socialList:
   - name: mail
     url: 
 darkMode: auto # 默认深浅色：auto 跟随系统，light / dark 固定；访客手动切换后以访客的选择为准
+image_size:
+  enable: false # 生成时读取图片宽高写进 <img>，避免加载时页面跳动；结果缓存在博客根目录的 image-sizes.json
 toc:
   enable: true # 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
   min_depth: 2
   max_depth: 3
 shiki: # 站点 _config.yml 设置 syntax_highlighter: shiki 时使用的配色，可选值见 https://shiki.style/themes
-  light: github-light
+  light: github-light-default
   dark: github-dark-dimmed
 highlight: # 使用 highlight.js 时加载的配色
   light: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/default.min.css

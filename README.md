@@ -12,6 +12,8 @@
 - 图片原生懒加载（`loading="lazy"`），点击图片可放大查看
 - 文章大纲：宽屏固定在正文右侧并高亮当前章节，窄屏折叠在正文上方
 - 代码高亮可选 Shiki 或 highlight.js，代码块带语言标签和复制按钮
+- 不依赖第三方字体和图标服务：Noto Serif 自托管，图标为内联 SVG
+- 可选在生成时给图片写入真实宽高，加载时页面不跳动
 - 适配移动端
 
 ## TODO
@@ -74,12 +76,14 @@ socialList:
   - name: mail
     url: mailto:YOURNAME@xx.com
 darkMode: auto // 默认深浅色：auto 跟随系统，light / dark 固定；访客手动切换后以访客的选择为准
+image_size: // 生成时读取图片宽高写进 <img>，见下方「图片尺寸」
+  enable: false
 toc: // 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
   enable: true
   min_depth: 2
   max_depth: 3
 shiki: // 使用 Shiki 时的配色，可选值见 https://shiki.style/themes
-  light: github-light
+  light: github-light-default
   dark: github-dark-dimmed
 highlight: // 使用 highlight.js 时加载的配色文件地址
   light: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css
@@ -120,6 +124,20 @@ highlight:
 archive_generator:
   per_page: 0
 ```
+
+## 图片尺寸
+
+Markdown 里的图片通常不带宽高，浏览器要等图片下载完才知道该留多高，加载时页面会跳动。打开 `image_size` 后，生成时会读取每张图片的尺寸写进 `<img width height>`：
+
+```
+image_size:
+  enable: true
+```
+
+- 远程图片只读取文件头（拿到尺寸就断开连接），站内图片（`/images/xx.jpg`）直接读 `source` 目录
+- 结果缓存在博客根目录的 `image-sizes.json`，建议提交到仓库，CI 上只需要请求新增的图片
+- 文章渲染结果会被 Hexo 缓存，第一次打开后需要 `hexo clean` 再生成
+- 相对路径的图片（`post_asset_folder`）暂不处理，已经写了 `width` 的图片保持不变
 
 ## 开发
 
