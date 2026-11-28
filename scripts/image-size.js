@@ -5,8 +5,11 @@
  * 加载完成时页面不会跳动（CLS），原生懒加载也能按真实位置判断。
  *
  * 启用：主题配置 image_size.enable: true
- * - 远程图片只读取文件头（流式读取，拿到尺寸就断开），本地图片读 source 目录下的文件
- * - 结果缓存在博客根目录的 image-sizes.json，建议提交到仓库，CI 只需要请求新增的图片
+ * - 远程图片只读取文件头（流式读取，拿到尺寸就断开），结果缓存在博客根目录的 image-sizes.json，
+ *   建议提交到仓库，CI 只需要请求新增的图片
+ * - 站内图片读本地文件：source 目录下的文件，或文章资源文件夹（post_asset_folder）里的文件。
+ *   每次生成都重新读文件头，不写进缓存，替换同名图片后尺寸不会过期
+ * - 相对路径按浏览器的规则相对于页面地址解析
  * - 已经写了 width 的图片不处理
  */
 
@@ -15,6 +18,7 @@ const path = require('node:path');
 
 const CACHE_FILE = 'image-sizes.json';
 const MAX_BYTES = 4 * 1024 * 1024; // 读到这么多还没解析出尺寸就放弃
+const HEAD_BYTES = 128 * 1024; // 本地文件先读这么多，通常够解析出尺寸
 const TIMEOUT = 15000;
 const CONCURRENCY = 8;
 
@@ -176,67 +180,141 @@ async function readRemote (url, range) {
   }
 }
 
-async function readSize (src) {
-  if (/^https?:\/\//i.test(src)) {
-    let { result, partial } = await readRemote(src, true);
-    // Range 只给了前 128KB 但还没解析出来（EXIF 很大），不带 Range 再读一次
-    if (result === null && partial) ({ result } = await readRemote(src, false));
-    return result || null;
-  }
-  // 站内绝对路径：/images/a.jpg → source/images/a.jpg
-  const root = hexo.config.root || '/';
-  if (!src.startsWith(root)) return null;
-  const file = path.join(hexo.source_dir, decodeURIComponent(src.slice(root.length)));
-  if (!fs.existsSync(file)) return null;
+async function readRemoteSize (url) {
+  let { result, partial } = await readRemote(url, true);
+  // Range 只给了前 128KB 但还没解析出来（EXIF 很大），不带 Range 再读一次
+  if (result === null && partial) ({ result } = await readRemote(url, false));
+  return result || null;
+}
+
+function readLocalSize (file) {
   const fd = fs.openSync(file, 'r');
   try {
-    const buf = Buffer.alloc(Math.min(fs.fstatSync(fd).size, MAX_BYTES));
-    fs.readSync(fd, buf, 0, buf.length, 0);
-    return parseImage(buf) || null;
+    const size = Math.min(fs.fstatSync(fd).size, MAX_BYTES);
+    let length = Math.min(size, HEAD_BYTES);
+    while (true) {
+      const buf = Buffer.alloc(length);
+      const read = fs.readSync(fd, buf, 0, length, 0);
+      const result = parseImage(buf.subarray(0, read));
+      // 文件头里的 EXIF 很大时，再把整个文件（最多 MAX_BYTES）读进来
+      if (result !== null || length >= size) return result || null;
+      length = size;
+    }
   } finally {
     fs.closeSync(fd);
   }
 }
 
+// ---------- 解析地址 ----------
 const decodeEntities = (s) =>
   s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/');
 
-function normalizeSrc (src) {
-  if (!src) return '';
-  const value = decodeEntities(src.trim());
-  if (value.startsWith('//')) return `https:${value}`;
-  if (/^(https?:)?\/\//i.test(value) || value.startsWith('/')) return value;
-  return ''; // 相对路径（post_asset_folder 等）暂不处理
+/**
+ * 把 src 转成查尺寸用的 key：
+ * - 远程图片 { remote: 完整 URL }
+ * - 站内图片 { local: 去掉 root、解码后的路径 }，和 PostAsset.path 是同一种格式
+ * 正文图片的 src 是浏览器实际请求的地址，相对路径相对于页面地址（base）解析
+ */
+function resolveSrc (src, base = '') {
+  if (!src) return null;
+  const value = decodeEntities(String(src).trim());
+  if (value.startsWith('//')) return { remote: `https:${value}` };
+  if (/^https?:\/\//i.test(value)) return { remote: value };
+  if (!value || value.startsWith('#') || /^[a-z][a-z\d+.-]*:/i.test(value)) return null; // data: 等
+  const root = hexo.config.root || '/';
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(value, `http://localhost${encodePath(root + base)}`).pathname);
+  } catch {
+    return null;
+  }
+  return pathname.startsWith(root) ? { local: pathname.slice(root.length) } : null;
+}
+
+// 头图等 front-matter 里的路径：模板用 url_for 输出，url_for 除了外链都会在前面拼上 root，
+// 例如 root 为 /blog/ 时 /images/a.jpg → /blog/images/a.jpg
+function resolveSitePath (src) {
+  const value = src ? String(src).trim() : '';
+  return resolveSrc(/^(#|\/\/|https?:)/i.test(value) ? value : value.replace(/^\/+/, ''));
+}
+
+// 文章资源文件夹：线上路径 → 本地文件。每次生成时重建，文章改名、改 permalink 后不会对不上
+let assetFiles = null;
+function postAssetFile (urlPath) {
+  if (!assetFiles) {
+    assetFiles = new Map();
+    for (const asset of hexo.model('PostAsset').toArray()) {
+      const assetPath = asset.path;
+      if (assetPath) assetFiles.set(assetPath, asset.source);
+    }
+  }
+  return assetFiles.get(urlPath) || null;
+}
+
+function localFile (urlPath) {
+  const file = path.join(hexo.source_dir, urlPath);
+  if (fs.existsSync(file) && fs.statSync(file).isFile()) return file;
+  return postAssetFile(urlPath);
+}
+
+// ---------- 查尺寸 ----------
+// 站内图片只在本次生成内记住结果，不写进缓存文件
+const localSizes = new Map();
+hexo.on('generateBefore', () => {
+  assetFiles = null;
+  localSizes.clear();
+});
+
+function localSize (urlPath) {
+  if (localSizes.has(urlPath)) return localSizes.get(urlPath);
+  const label = (hexo.config.root || '/') + urlPath;
+  let size = null;
+  try {
+    const file = localFile(urlPath);
+    const result = file && readLocalSize(file);
+    if (result && result.width && result.height) size = { width: result.width, height: result.height };
+    else hexo.log.warn(`[instapaper] 读取不到图片尺寸：${label}`);
+  } catch (err) {
+    hexo.log.warn(`[instapaper] 读取图片尺寸失败：${label}（${err.message}）`);
+  }
+  localSizes.set(urlPath, size);
+  return size;
 }
 
 const pending = new Map();
-function ensureSize (src) {
-  const key = normalizeSrc(src);
-  if (!key) return Promise.resolve();
+function ensureRemote (url) {
   const store = loadCache();
-  if (store[key]) return Promise.resolve();
-  if (!pending.has(key)) {
+  if (store[url]) return Promise.resolve();
+  if (!pending.has(url)) {
     pending.set(
-      key,
-      limit(() => readSize(key))
+      url,
+      limit(() => readRemoteSize(url))
         .then((size) => {
           if (size && size.width && size.height) {
-            store[key] = { width: size.width, height: size.height };
+            store[url] = { width: size.width, height: size.height };
             dirty = true;
           } else {
-            hexo.log.warn(`[instapaper] 读取不到图片尺寸：${key}`);
+            hexo.log.warn(`[instapaper] 读取不到图片尺寸：${url}`);
           }
         })
-        .catch((err) => hexo.log.warn(`[instapaper] 读取图片尺寸失败：${key}（${err.message}）`))
-        .finally(() => pending.delete(key)),
+        .catch((err) => hexo.log.warn(`[instapaper] 读取图片尺寸失败：${url}（${err.message}）`))
+        .finally(() => pending.delete(url)),
     );
   }
-  return pending.get(key);
+  return pending.get(url);
 }
 
-function lookup (src) {
-  const key = normalizeSrc(src);
-  return (key && loadCache()[key]) || null;
+function ensureSize (key) {
+  if (!key) return undefined;
+  if (key.remote) return ensureRemote(key.remote);
+  localSize(key.local);
+  return undefined;
+}
+
+function lookup (key) {
+  if (!key) return null;
+  return key.remote ? loadCache()[key.remote] || null : localSize(key.local);
 }
 
 // ---------- 接入 Hexo ----------
@@ -249,16 +327,18 @@ const hasWidth = (tag) => /\swidth\s*=/i.test(tag);
 
 hexo.extend.filter.register('after_post_render', async function (data) {
   if (!settings().enable) return data;
-  const sources = new Set();
+  // 正文里的相对路径相对于页面地址（文章是 permalink，独立页面是它的 path）
+  const keyOf = (tag) => resolveSrc(srcOf(tag), data.path || '');
+  const keys = [];
   for (const tag of data.content.match(IMG_RE) || []) {
-    if (!hasWidth(tag)) sources.add(srcOf(tag));
+    if (!hasWidth(tag)) keys.push(keyOf(tag));
   }
-  if (data.featured_image) sources.add(data.featured_image);
-  await Promise.all([...sources].map(ensureSize));
+  if (data.featured_image) keys.push(resolveSitePath(data.featured_image));
+  await Promise.all(keys.map(ensureSize));
 
   data.content = data.content.replace(IMG_RE, (tag) => {
     if (hasWidth(tag)) return tag;
-    const size = lookup(srcOf(tag));
+    const size = lookup(keyOf(tag));
     return size ? tag.replace(/^<img\b/i, `<img width="${size.width}" height="${size.height}"`) : tag;
   });
   saveCache();
@@ -266,6 +346,7 @@ hexo.extend.filter.register('after_post_render', async function (data) {
 });
 
 // 模板里用：image_size(page.featured_image) → { width, height } | null
+// 参数和传给 url_for 的值一样
 hexo.extend.helper.register('image_size', function (src) {
-  return settings().enable ? lookup(src) : null;
+  return settings().enable ? lookup(resolveSitePath(src)) : null;
 });

@@ -156,10 +156,11 @@ image_size:
   enable: true
 ```
 
-- 远程图片只读取文件头（拿到尺寸就断开连接），站内图片（`/images/xx.jpg`）直接读 `source` 目录
-- 结果缓存在博客根目录的 `image-sizes.json`，建议提交到仓库，CI 上只需要请求新增的图片
+- 远程图片只读取文件头（拿到尺寸就断开连接），结果缓存在博客根目录的 `image-sizes.json`，建议提交到仓库，CI 上只需要请求新增的图片
+- 站内图片直接读本地文件：`source` 目录下的（`/images/xx.jpg`），或文章资源文件夹（`post_asset_folder`）里的。每次生成都重新读文件头，不写进缓存，替换同名图片后尺寸不会过期
+- 相对路径和浏览器一样相对于页面地址解析，`marked.postAsset`、`{% asset_img %}`、HTML 里直接写文件名这几种写法都支持
 - 文章渲染结果会被 Hexo 缓存，第一次打开后需要 `hexo clean` 再生成
-- 相对路径的图片（`post_asset_folder`）暂不处理，已经写了 `width` 的图片保持不变
+- 已经写了 `width` 的图片保持不变
 
 ## 开发
 
