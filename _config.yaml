@@ -19,7 +19,14 @@ socialList:
     url:
   - name: mail
     url:
-highlight:
+toc:
+  enable: true # 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
+  min_depth: 2
+  max_depth: 3
+shiki: # 站点 _config.yml 设置 syntax_highlighter: shiki 时使用的配色，可选值见 https://shiki.style/themes
+  light: github-light
+  dark: github-dark-dimmed
+highlight: # 使用 highlight.js 时加载的配色
   light: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css
   dark: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css
 copyright:

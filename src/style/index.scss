@@ -3,6 +3,9 @@
 @use 'partial/comment';
 @use 'home';
 @use 'post';
+@use 'partial/content-image';
+@use 'partial/content-code';
+@use 'partial/toc';
 @use 'archive';
 @use 'mobile';
 @use 'partial/header';

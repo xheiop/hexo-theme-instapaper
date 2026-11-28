@@ -33,6 +33,8 @@ pre {
   --code-color: #{$codeColor};
   --code-bg-color: #{$codeBgColor};
   --mark-bg-color: #{$markBgColor};
+  --code-block-bg: #{$codeBlockBg};
+  --code-line-mark-bg: #{$codeLineMarkBg};
 }
 
 @mixin dark-theme {
@@ -54,11 +56,17 @@ pre {
   --code-color: #{$codeDark};
   --code-bg-color: #{$codeBgDark};
   --mark-bg-color: #{$markBgDark};
+  --code-block-bg: #{$codeBlockBgDark};
+  --code-line-mark-bg: #{$codeLineMarkBgDark};
 
-  img,
-  code.hljs {
+  img {
     filter: brightness(0.9);
     background-color: $codeBgDark;
+  }
+  // Shiki 双主题输出：深色模式取 --shiki-dark
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark);
   }
 }
 

@@ -23,12 +23,14 @@ head
   meta(property='og:url', content=url.replace(/index\.html$/, ''))
   link(rel='icon', type='image/x-icon', href=url_for('images/favicon.ico'))
   link(rel='stylesheet', href='https://at.alicdn.com/t/font_3242539_utq6ykfq7z.css')
-  link#hljs-theme(
-    rel='stylesheet',
-    href=theme.highlight.light,
-    data-light=theme.highlight.light,
-    data-dark=theme.highlight.dark
-  )
+  //- 只有使用 highlight.js 时才需要加载它的配色；Shiki 的配色已内联在代码块里
+  if (config.syntax_highlighter || 'highlight.js') === 'highlight.js'
+    link#hljs-theme(
+      rel='stylesheet',
+      href=theme.highlight.light,
+      data-light=theme.highlight.light,
+      data-dark=theme.highlight.dark
+    )
   //- 在首帧渲染前确定主题，避免深色模式闪烁
   script.
     (function () {

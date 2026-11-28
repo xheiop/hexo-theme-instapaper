@@ -9,7 +9,9 @@
 ## Feature
 
 - 支持切换 DarkMode（默认跟随系统，手动切换后记住选择）
-- 图片原生懒加载（`loading="lazy"`）
+- 图片原生懒加载（`loading="lazy"`），点击图片可放大查看
+- 文章大纲：宽屏固定在正文右侧并高亮当前章节，窄屏折叠在正文上方
+- 代码高亮可选 Shiki 或 highlight.js，代码块带语言标签和复制按钮
 - 适配移动端
 
 ## TODO
@@ -71,7 +73,14 @@ socialList:
     url: https://github.com/YOURNAME
   - name: mail
     url: mailto:YOURNAME@xx.com
-highlight: // highlight 主题文件地址 可以按自己的喜好自定义
+toc: // 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
+  enable: true
+  min_depth: 2
+  max_depth: 3
+shiki: // 使用 Shiki 时的配色，可选值见 https://shiki.style/themes
+  light: github-light
+  dark: github-dark-dimmed
+highlight: // 使用 highlight.js 时加载的配色文件地址
   light: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css
   dark: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css
 copyright: // 版权声明
@@ -80,7 +89,21 @@ copyright: // 版权声明
 
 ```
 
-本主题支持 highlightjs ，由于引用了 highlightjs 的主题，所以在博客根目录的 `_config.yml` 中要按如下配置（Hexo 7+）
+## 代码高亮
+
+推荐使用主题内置的 [Shiki](https://shiki.style) 高亮：语法解析与 VS Code 一致，浅色/深色两套配色在构建时就写进 HTML，不需要额外加载样式表，切换深色模式也不会闪烁。在博客目录安装 shiki：
+
+```
+npm install shiki
+```
+
+然后在博客根目录的 `_config.yml` 中设置：
+
+```
+syntax_highlighter: shiki
+```
+
+也可以继续使用 Hexo 自带的 highlight.js，配色从 `highlight.light` / `highlight.dark` 指定的地址加载：
 
 ```
 syntax_highlighter: highlight.js

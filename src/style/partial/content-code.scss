@@ -1,0 +1,98 @@
+// 行内代码与代码块（兼容 Shiki 与 highlight.js 输出）
+.post-page {
+  :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.875em;
+    color: var(--code-color);
+    background-color: var(--code-bg-color);
+    overflow-wrap: break-word;
+  }
+
+  .code-wrapper,
+  .code-block {
+    position: relative;
+    margin: 24px 0;
+  }
+  .code-block figcaption {
+    padding: 0 4px 6px;
+    font-size: 13px;
+    color: var(--text-second-color);
+    a {
+      margin-left: 8px;
+    }
+  }
+
+  pre {
+    margin: 24px 0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    background-color: var(--code-block-bg);
+    font-size: 14px;
+    line-height: 1.65;
+    tab-size: 2;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    code {
+      display: block;
+      padding: 0;
+      font-size: inherit;
+      line-height: inherit;
+      background: transparent;
+    }
+  }
+  .code-wrapper > pre,
+  .code-block pre,
+  .code-block .code-wrapper {
+    margin: 0;
+  }
+
+  // Shiki 双主题：浅色取 --shiki-light，深色见 normal.scss
+  .shiki,
+  .shiki span {
+    color: var(--shiki-light);
+  }
+  .shiki .line.highlighted {
+    display: inline-block;
+    min-width: 100%;
+    margin: 0 -20px;
+    padding: 0 20px;
+    background-color: var(--code-line-mark-bg);
+  }
+
+  // 语言标签 + 复制按钮（由 post.js 插入）
+  .code-toolbar {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--text-second-color);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .code-wrapper:hover .code-toolbar,
+  .code-wrapper:focus-within .code-toolbar {
+    opacity: 1;
+  }
+  .code-copy {
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--text-second-color);
+    background-color: var(--bkg-color);
+    cursor: pointer;
+    &:hover {
+      color: var(--text-title-color);
+    }
+  }
+  @media (hover: none) {
+    .code-toolbar {
+      opacity: 1;
+    }
+  }
+}

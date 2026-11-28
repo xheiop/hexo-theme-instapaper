@@ -13,19 +13,9 @@
     margin-top: 0;
     color: var(--text-title-color);
   }
-  .feature-img {
-    img {
-      max-width: 100%;
-    }
-  }
   p {
     color: var(--article-text-color);
     font-size: 18px;
-  }
-  .img-caption {
-    font-size: 14px;
-    text-align: center;
-    display: block;
   }
   .post-info {
     color: var(--post-info-color);
@@ -42,19 +32,6 @@
           color: var(--link-active-color);
         }
       }
-    }
-  }
-  img {
-    max-width: 90%;
-    border-radius: 5px;
-    display: block;
-    margin: 0 auto 6px;
-    &.img-loading {
-      height: 200px;
-      width: 90%;
-      background-color: var(--img-bg-color);
-      background-position: center center;
-      background-repeat: no-repeat;
     }
   }
   .video-container {
@@ -213,17 +190,6 @@
   cite {
     margin-left: 10px;
   }
-  code {
-    background-color: var(--code-bg-color);
-    padding: 3px;
-    line-height: 28px;
-    font-size: 0.9em;
-  }
-  // 只给行内代码上色，代码块交给 highlight.js 主题
-  :not(pre) > code {
-    color: var(--code-color);
-    border-radius: 3px;
-  }
   // 正文链接加下划线，避免和正文颜色混在一起
   .content a:not(.headerlink) {
     text-decoration: underline;
@@ -235,11 +201,7 @@
       text-decoration-color: currentColor;
     }
   }
-  // 代码块、宽表格横向溢出时可滚动，并保留可见的滚动条
-  pre {
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
+  // 宽表格横向溢出时可滚动，并保留可见的滚动条
   .content > table {
     display: block;
     max-width: 100%;

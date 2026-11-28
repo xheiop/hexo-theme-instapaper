@@ -1,0 +1,89 @@
+// 文章大纲：宽屏固定在正文右侧，窄屏折叠在正文上方
+.post-page {
+  .toc,
+  .toc ol {
+    padding-left: 0;
+    margin: 0;
+  }
+  .toc li {
+    list-style: none;
+    line-height: 1.6;
+  }
+  .toc .toc-child {
+    padding-left: 14px;
+  }
+  .toc-link {
+    display: block;
+    padding: 3px 0;
+    color: var(--text-second-color);
+    &:hover {
+      color: var(--text-title-color);
+    }
+  }
+
+  .toc-inline {
+    margin-bottom: 32px;
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 15px;
+    summary {
+      cursor: pointer;
+      color: var(--text-title-color);
+    }
+    .toc {
+      margin-top: 8px;
+    }
+  }
+
+  .toc-sidebar {
+    display: none;
+  }
+}
+
+// 正文宽 720px，两侧各需要约 260px 才放得下侧栏
+@media screen and (min-width: 1240px) {
+  .post-page {
+    .toc-inline {
+      display: none;
+    }
+    .toc-sidebar {
+      display: block;
+      position: fixed;
+      top: 140px;
+      left: calc(50% + 360px + 48px);
+      width: 220px;
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      font-size: 14px;
+    }
+    .toc-title {
+      margin-bottom: 8px;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--text-second-color);
+    }
+    .toc-sidebar .toc-link {
+      padding-left: 10px;
+      border-left: 2px solid transparent;
+      &.active {
+        color: var(--text-title-color);
+        border-left-color: var(--link-active-color);
+      }
+    }
+  }
+}
+
+.post-page .content {
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
