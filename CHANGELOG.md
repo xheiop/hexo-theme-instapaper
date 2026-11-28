@@ -1,6 +1,22 @@
-## [0.0.8](https://github.com/techmovie/hexo-theme-instapaper/compare/0.0.7...0.0.8) (2026-11-27)
+# [1.0.0](https://github.com/techmovie/hexo-theme-instapaper/compare/0.0.7...1.0.0) (2026-11-28)
 
 - feat!: 升级工具链并修复模板问题，评论改用 giscus ([a9ed7d0](https://github.com/techmovie/hexo-theme-instapaper/commit/a9ed7d047b343a346b751672626a782523ef3e7f))
+
+### Bug Fixes
+
+- giscus 默认按 og:title 匹配评论 ([083bcb0](https://github.com/techmovie/hexo-theme-instapaper/commit/083bcb08a01845fa1ac10814b19d3870da9c26ba))
+- 修复 Firefox 等浏览器刷新时闪现无样式页面 ([b0da306](https://github.com/techmovie/hexo-theme-instapaper/commit/b0da3067ca18d1c760b6f6a600dd0a4deceb2457))
+- 样式表生效前 SVG 图标被撑得很大 ([5d49d3a](https://github.com/techmovie/hexo-theme-instapaper/commit/5d49d3a31f2642669843cd6c504eb0027e433bd5))
+- 长短页面切换时滚动条导致内容左右移动 ([e9dd3eb](https://github.com/techmovie/hexo-theme-instapaper/commit/e9dd3eb7f9340b3384a0649c31491336f00d29ea))
+
+### Features
+
+- 内置 Shiki 高亮，支持文章大纲、图片放大和代码复制 ([071d6e5](https://github.com/techmovie/hexo-theme-instapaper/commit/071d6e583757dcc0f9f44b86a7a479cae7136d3d))
+- 新增 darkMode 配置，可固定默认深浅色 ([1916f02](https://github.com/techmovie/hexo-theme-instapaper/commit/1916f020e04ce26c216bc03d90388a944adad1c1))
+
+### Performance Improvements
+
+- 去掉第三方字体和图标依赖，优化首屏和图片加载 ([cf019fc](https://github.com/techmovie/hexo-theme-instapaper/commit/cf019fce5fd3bcefdd9135defee542ca509a228f))
 
 ### BREAKING CHANGES
 
